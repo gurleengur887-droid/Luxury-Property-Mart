@@ -4,12 +4,7 @@ import { Helmet } from "react-helmet";
 
 import { supabase } from "../supabaseClient";
 
-import {
-  Building2,
-  BadgeCheck,
-  Globe,
-  Users,
-} from "lucide-react";
+
 
 function ListProperty() {
 
@@ -26,36 +21,6 @@ function ListProperty() {
   const [image, setImage] = useState(null);
 
   const [loading, setLoading] = useState(false);
-
-  const features = [
-    {
-      icon: <Globe size={30} />,
-      title: "Premium Digital Exposure",
-      description:
-        "Reach serious buyers across Ludhiana through our luxury digital platform.",
-    },
-
-    {
-      icon: <Users size={30} />,
-      title: "Verified Buyer Network",
-      description:
-        "Connect with genuine and high-intent property buyers quickly.",
-    },
-
-    {
-      icon: <BadgeCheck size={30} />,
-      title: "Professional Assistance",
-      description:
-        "From listings to negotiations, we help manage the entire process.",
-    },
-
-    {
-      icon: <Building2 size={30} />,
-      title: "Luxury Brand Presence",
-      description:
-        "Showcase your property through a premium modern real estate experience.",
-    },
-  ];
 
   const handleChange = (e) => {
     setFormData({
