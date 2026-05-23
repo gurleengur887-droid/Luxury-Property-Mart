@@ -24,7 +24,7 @@ function Services() {
       number: "03",
       title: "Interior Designing",
       description:
-        "Transform spaces with elegant modern interiors designed to reflect luxury, comfort and sophistication.",
+        "Transform spaces with elegant modern interiors designed to reflect luxury, comfort and sophistication. We provide high quality nd future oriented interior designing servies.",
       image: "/interior.jpg",
     },
 
@@ -32,7 +32,7 @@ function Services() {
       number: "04",
       title: "Civil Construction",
       description:
-        "From planning to execution, we deliver professional construction solutions with modern architectural standards.",
+        "From planning to execution, we deliver professional construction solutions with modern architectural standards. We have experienced staff that will help in building your dream home.",
       image: "/civil.jpg",
     },
   ];

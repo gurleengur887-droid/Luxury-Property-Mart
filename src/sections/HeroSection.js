@@ -24,7 +24,21 @@ function HeroSection() {
     return () => clearInterval(interval);
 
   }, []);
+useEffect(() => {
+  const params = new URLSearchParams(window.location.search);
 
+  if (params.get("scroll") === "areas") {
+    setTimeout(() => {
+      const section = document.getElementById("areas");
+
+      if (section) {
+        section.scrollIntoView({
+          behavior: "smooth",
+        });
+      }
+    }, 300);
+  }
+}, []);
   return (
 
     <>
@@ -112,16 +126,16 @@ function HeroSection() {
               {/* Buttons */}
               <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row gap-4 sm:gap-5">
 
-                <Link to="/areasection" className="bg-yellow-500 hover:bg-yellow-400 text-black px-6 sm:px-8 py-3 sm:py-4 rounded-full text-base sm:text-lg font-medium transition duration-300">
+                <a href="#areas" className="bg-yellow-500 hover:bg-yellow-400 text-black px-6 sm:px-8 py-3 sm:py-4 rounded-full text-base sm:text-lg font-medium transition duration-300">
                   Explore Properties
-                </Link>
+                </a>
 
                 <Link
                   to="/contact"
                   className="border border-white text-white hover:bg-white hover:text-black px-6 sm:px-8 py-3 sm:py-4 rounded-full text-base sm:text-lg font-medium transition duration-300"
                 >
                   Contact Us
-                </Link>
+                </Link> 
 
               </div>
 

@@ -1,19 +1,13 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-
-import {
-  Menu,
-  X,
-} from "lucide-react";
+import { Menu, X } from "lucide-react";
 
 function Navbar() {
-
   const [scrolled, setScrolled] = useState(false);
 
   const [mobileMenu, setMobileMenu] = useState(false);
 
   useEffect(() => {
-
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
     };
@@ -22,23 +16,40 @@ function Navbar() {
 
     return () =>
       window.removeEventListener("scroll", handleScroll);
-
   }, []);
 
-  // PREVENT BODY SCROLL WHEN MENU OPEN
+  // Prevent body scroll when mobile menu open
   useEffect(() => {
-
     if (mobileMenu) {
       document.body.style.overflow = "hidden";
     } else {
       document.body.style.overflow = "auto";
     }
-
   }, [mobileMenu]);
 
   const closeMenu = () => {
     setMobileMenu(false);
   };
+
+  // SCROLL TO AREAS SECTION
+  const scrollToAreas = () => {
+  closeMenu();
+
+  // IF USER IS ON ANOTHER PAGE
+  if (window.location.pathname !== "/") {
+    window.location.href = "/?scroll=areas";
+    return;
+  }
+
+  // IF USER IS ALREADY ON HOME PAGE
+  const section = document.getElementById("areas");
+
+  if (section) {
+    section.scrollIntoView({
+      behavior: "smooth",
+    });
+  }
+};
 
   return (
     <header
@@ -48,22 +59,18 @@ function Navbar() {
           : "bg-transparent"
       }`}
     >
-
       <div className="max-w-7xl mx-auto px-6 md:px-8 py-4 flex items-center justify-between">
-
         {/* Logo */}
         <Link
           to="/"
           aria-label="Luxury Property Mart Home"
           onClick={closeMenu}
         >
-
           <img
             src="/logo7.png"
             alt="Luxury Property Mart Logo"
             className="w-24 md:w-32 object-contain"
           />
-
         </Link>
 
         {/* Desktop Menu */}
@@ -71,7 +78,6 @@ function Navbar() {
           aria-label="Main Navigation"
           className="hidden md:flex items-center gap-10 text-white font-medium"
         >
-
           <Link
             to="/"
             className="hover:text-[#D4A017] transition"
@@ -79,12 +85,12 @@ function Navbar() {
             Home
           </Link>
 
-          <Link
-            to="/#properties"
+          <button
+            onClick={scrollToAreas}
             className="hover:text-[#D4A017] transition"
           >
             Properties
-          </Link>
+          </button>
 
           <Link
             to="/services"
@@ -106,7 +112,6 @@ function Navbar() {
           >
             Contact
           </Link>
-
         </nav>
 
         {/* Desktop Button */}
@@ -124,11 +129,8 @@ function Navbar() {
           onClick={() => setMobileMenu(true)}
           className="md:hidden text-white"
         >
-
           <Menu size={30} />
-
         </button>
-
       </div>
 
       {/* MOBILE MENU */}
@@ -139,10 +141,8 @@ function Navbar() {
             : "opacity-0 invisible"
         }`}
       >
-
         {/* Top */}
         <div className="flex items-center justify-between px-6 py-5 border-b border-white/10">
-
           {/* Logo */}
           <img
             src="/logo7.png"
@@ -156,16 +156,12 @@ function Navbar() {
             onClick={() => setMobileMenu(false)}
             className="text-white"
           >
-
             <X size={32} />
-
           </button>
-
         </div>
 
         {/* Links */}
         <div className="flex flex-col items-center justify-center h-[80vh] gap-8 text-white">
-
           <Link
             to="/"
             onClick={closeMenu}
@@ -174,13 +170,12 @@ function Navbar() {
             Home
           </Link>
 
-          <Link
-            to="/#properties"
-            onClick={closeMenu}
+          <button
+            onClick={scrollToAreas}
             className="text-3xl font-semibold hover:text-[#D4A017] transition"
           >
             Properties
-          </Link>
+          </button>
 
           <Link
             to="/services"
@@ -214,13 +209,9 @@ function Navbar() {
           >
             List Property
           </Link>
-
         </div>
-
       </div>
-
     </header>
   );
 }
-
 export default Navbar;

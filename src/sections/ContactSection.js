@@ -277,7 +277,7 @@ function ContactSection() {
 
   {/* Instagram */}
   <a
-    href="https://instagram.com/luxurypropertymart"
+    href="https://www.instagram.com/luxurypropertymart?igsh=am5zcnhhOTdvdDdx"
     target="_blank"
     rel="noopener noreferrer"
     className="group w-14 h-14 rounded-full bg-white shadow-lg flex items-center justify-center text-[#D4A017] hover:-translate-y-1 hover:shadow-2xl transition duration-300"
@@ -292,7 +292,7 @@ function ContactSection() {
 
   {/* Facebook */}
   <a
-    href="https://facebook.com/luxurypropertymart"
+    href="https://www.facebook.com/share/1BBcEx2egi/"
     target="_blank"
     rel="noopener noreferrer"
     className="group w-14 h-14 rounded-full bg-white shadow-lg flex items-center justify-center text-[#D4A017] hover:-translate-y-1 hover:shadow-2xl transition duration-300"
@@ -307,7 +307,7 @@ function ContactSection() {
 
   {/* YouTube */}
   <a
-    href="https://youtube.com/@luxurypropertymart"
+    href="https://youtube.com/@luxurymart-d2r?si=w4pCk1YfOchjO9rO"
     target="_blank"
     rel="noopener noreferrer"
     className="group w-14 h-14 rounded-full bg-white shadow-lg flex items-center justify-center text-[#D4A017] hover:-translate-y-1 hover:shadow-2xl transition duration-300"

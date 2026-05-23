@@ -27,7 +27,7 @@ import AdminLogin from "./pages/AdminLogin";
 import AdminDashboard from "./pages/AdminDashboard";
 
 import TermsConditions from "./sections/TermsConditions";
-
+import AreaProperties from "./pages/AreaProperties";
 function Home() {
 
   return (
@@ -158,10 +158,11 @@ function AppContent() {
           element={<TermsConditions />}
         />
       
-      <Route
-          path="/areasection"
-          element={<AreaSection />}
-        />
+    
+       <Route
+  path="/area/:areaName"
+  element={<AreaProperties />}
+/>
 
       </Routes>
 
